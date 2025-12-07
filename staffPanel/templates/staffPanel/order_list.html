@@ -1,0 +1,106 @@
+{% extends 'staffPanel/staff_base.html' %}
+{% load staff_filters %}
+{% block title %}Заказы - Панель управления{% endblock %}
+{% block page_title %}Управление заказами{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">
+        <i class="fas fa-shopping-cart me-2 text-primary"></i>Все заказы
+    </h4>
+</div>
+
+{% include 'staffPanel/includes/order_filters.html' %}
+
+<div class="card">
+    <div class="card-body p-0">
+        {% if orders %}
+        <div class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th width="80">№ заказа</th>
+                        <th>Клиент</th>
+                        <th>Телефон</th>
+                        <th>Статус</th>
+                        <th>Сумма</th>
+                        <th>Дата</th>
+                        <th>Оплата</th>
+                        <th>Доставка</th>
+                        <th width="120" class="text-center">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td class="fw-bold">#{{ order.id }}</td>
+                        <td>
+                            {% with user=order.userid.userid %}
+                                {% if user.first_name or user.last_name %}
+                                    {{ user.first_name }} {{ user.last_name }}
+                                {% else %}
+                                    {{ user.username }}
+                                {% endif %}
+                            {% endwith %}
+                        </td>
+                        <td>{{ order.userid.phone|default:"-" }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if order.orderstatus == 'CO' %}bg-success
+                                {% elif order.orderstatus == 'CA' %}bg-danger
+                                {% elif order.orderstatus == 'NE' %}bg-secondary
+                                {% else %}bg-warning text-dark
+                                {% endif %}">
+                                {{ order.get_orderstatus_display }}
+                            </span>
+                        </td>
+                        <td><strong>{{ order.totalamount }} ₽</strong></td>
+                        <td>{{ order.orderdate|date:"d.m.Y H:i" }}</td>
+                        <td>
+                            {% if order.paymentstatus %}
+                            <span class="badge bg-success">Оплачен</span>
+                            {% else %}
+                            <span class="badge bg-danger">Не оплачен</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge bg-info text-dark">{{ order.shippingmethodid.shippingmethod }}</span>
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'staff_order_detail' order.id %}" 
+                                   class="btn btn-outline-info btn-sm" title="Просмотр">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{% url 'staff_order_edit' order.id %}" 
+                                   class="btn btn-outline-warning btn-sm" title="Редактировать">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                {% if order.orderstatus == 'NE' and not order.paymentstatus %}
+                                <a href="{% url 'staff_order_delete' order.id %}" 
+                                    class="btn btn-outline-danger btn-sm" title="Удалить">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if is_paginated %}
+        {% include 'staffPanel/includes/pagination.html' %}
+        {% endif %}
+
+        {% else %}
+        <div class="text-center py-4">
+            <i class="fas fa-shopping-cart fa-2x text-muted mb-2"></i>
+            <h6 class="text-muted">Заказы не найдены</h6>
+            <p class="text-muted small mb-3">Попробуйте изменить параметры поиска</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

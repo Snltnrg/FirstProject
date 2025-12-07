@@ -1,0 +1,55 @@
+.profile-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.avatar-placeholder {
+    font-size: 4rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.function-btn {
+    border-radius: 10px;
+    border: none;
+}
+
+
+.coming-soon-card {
+    border: 2px dashed #dee2e6;
+    border-radius: 10px;
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.coming-soon-card:hover {
+    border-color: #6c757d;
+    background-color: #e9ecef;
+}
+
+.coming-soon-card h6 {
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+}
+
+
+/* сокрытие панелей */
+/* .layout-grid {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+}
+
+.main-content {
+    grid-column: 1 !important;
+    width: 100% !important;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+} */

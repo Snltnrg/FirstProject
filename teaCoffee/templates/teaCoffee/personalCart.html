@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main_content %}
+<link rel="stylesheet" href="{% static 'css/personalCart.css' %}">
+<link rel="stylesheet" href="{% static 'css/detailProd.css' %}">
+
+<div class="container mt-4">
+    {% if cartItems %}
+    <h5>🛒 Ваша корзина</h5>
+    <!-- Экспериментальная часть доделать отображение -->
+    {% if outItems %}
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong>⚠️ Товары закончились:</strong> 
+                {% for item in outItems %}
+                    {{ item.name }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+                были удалены из корзины.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endif %}
+    <!-- конец экспериментальной части -->
+    <div class="cart-main-wrapper">
+        <div class="cart-items-section">
+            <div class="form-check mb-3" id="checkbox-all">
+                <input class="form-check-input" type="checkbox" id="selectAll">
+                <label class="form-check-label fw-bold" for="selectAll">Выбрать все товары</label>
+            </div>
+
+            {% for item in cartItems %}
+            <div class="card mb-3 cart-item" data-variant-id="{{ item.productvariantid.id }}">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <input class="form-check-input item-checkbox" type="checkbox" value="{{ item.productvariantid.id }}" data-price="{{ item.totalPrice }}" data-original-price="{{ item.originalTotal }}" data-price-per-item="{{ item.finalPrice }}" data-original-price-per-item="{{ item.originalPricePerItem }}" id="item_{{ item.productvariantid.id }}">
+                        </div>
+                        
+                        <div class="col-auto">
+                            <img src="{{ item.productvariantid.productid.image.url }}" alt="{{ item.productvariantid.productid.productname }}" class="img-thumbnail small-image-product">
+                        </div>
+                        
+                        <div class="col">
+                            <h5 class="card-title">{{ item.productvariantid.productid.productname }}</h5>
+                            <p class="card-text mb-1">Бренд: {{ item.productvariantid.productid.brand }}</p>
+                            <p class="card-text mb-1">Фасовка: {{ item.productvariantid.weight }}г</p>
+                            <p class="card-text mb-1">цена за шт: {{ item.finalPrice|floatformat:2 }} ₽</p>
+                        </div>
+                        
+                        <div class="col-auto">
+                            <div class="d-flex flex-column">
+                                <div class="price-section mb-3">
+                                    {% if item.hasDiscount %}
+                                    <div class="d-flex flex-column">
+                                        <div>
+                                            <span class="text-decoration-line-through text-muted me-2 old-price-total">{{ item.originalTotal|floatformat:2 }} ₽</span>
+                                            <span class="text-danger fw-bold me-2"> -{{ item.productvariantid.discount }}%</span>
+                                        </div>
+                                        <span class="text-success fw-bold fs-6 sub-total">итого: {{ item.totalPrice|floatformat:2 }} ₽</span>
+                                    </div>
+                                    {% else %}
+                                    <span class="fw-bold fs-6 sub-total">итого: {{ item.totalPrice|floatformat:2 }} ₽</span>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="d-flex flex-column">
+                                    <div class="quantity-controls d-flex align-items-center mb-2">
+                                        <button class="reduce-from-cart-btn" data-variant-id="{{ item.productvariantid.id }}">−</button>
+                                        <span class="quantity-display mx-2 fw-bold fs-5 text-primary">{{ item.quantity }}</span>
+                                        <button class="add-to-cart-more-btn" data-variant-id="{{ item.productvariantid.id }}">+</button>
+                                        <button class="btn btn-outline-danger btn-sm remove-from-cart-btn" data-variant-id="{{ item.productvariantid.id }}">❌</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="order-sidebar">
+            <div class="card order-container">
+                <div class="card-header">
+                    <h5 class="mb-0">Ваш заказ</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Товары:</span>
+                        <span id="selected-count">0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <strong>Общая сумма:</strong>
+                        <strong id="total-amount">0.00 ₽</strong>
+                    </div>
+                    <button class="btn btn-success w-100 checkout-btn" id="checkout-btn" disabled>
+                        Оформить заказ
+                    </button>
+                </div>
+                <!-- попытка бороться с уведомлениями -->
+                    {% if messages %}
+                <div class="messages mb-3">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="messages"></div>
+            </div>
+        </div>    
+    </div>
+    {% else %}
+    <h2>🛒 Ваша корзина пуста</h2> <a href="{% url 'catalog' %}" class="btn btn-primary">Перейти к покупкам</a>
+    <div class="text-center py-5">
+        <p>Франсуа не нашёл товаров в вашей корзине, вероятно вы их ещё не добавили</p>
+        <img class="Francois-empty-cart" src="{% static 'image/ourFrancois/Francois-empty-cart.png' %}" alt="нет товаров в корзине">
+    </div>
+    {% endif %}
+    <script src="{% static 'js/cart.js' %}"></script>
+</div>
+{% endblock %}

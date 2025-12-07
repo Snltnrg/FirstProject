@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main_content %}
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📦 Мои заказы</h2>
+        <a href="{% url 'catalog' %}" class="btn btn-outline-primary">🛒 Продолжить покупки</a>
+    </div>
+
+    {% if orders %}
+        <div class="row">
+            <div class="col-12">
+                {% for order in orders %}
+                <div class="card mb-3 order-card">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <h6 class="mb-1">Заказ #{{ order.id }}</h6>
+                                <small class="text-muted">{{ order.orderdate|date:"d.m.Y H:i" }}</small>
+                            </div>
+                            
+                            <div class="col-md-2">
+                                <span class="badge">{{ order.get_orderstatus_display }}</span>
+                            </div>
+                            
+                            <div class="col-md-2">
+                                <span class="fw-bold">{{ order.totalamount|floatformat:2 }} ₽</span>
+                            </div>
+                            
+                            <div class="col-md-3">
+                                <small class="text-muted">
+                                    {{ order.shippingmethodid.shippingmethod }} · 
+                                    {{ order.paymentmethodid.paymentmethod }}
+                                </small>
+                                <br>
+                                <small class="{% if order.paymentstatus %}text-success{% else %}text-warning{% endif %}">
+                                    {% if order.paymentstatus %}✅ Оплачен{% else %}⏳ Ожидает оплаты{% endif %}
+                                </small>
+                            </div>
+                            
+                            <div class="col-md-2 text-end">
+                                <a href="{% url 'orderDetail' order.id %}" class="btn btn-outline-primary btn-sm">📋 Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <h4 class="text-muted mb-3">У вас еще нет заказов</h4>
+            <img class="Francois-empty-orders" src="{% static 'image/ourFrancois/Francois-and-there-are-no-orders.png' %}" alt="нет заказов">
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

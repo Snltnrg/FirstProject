@@ -1,0 +1,84 @@
+.warning-box {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 0 0 30px 0;
+}
+
+.main-wrapper {
+    display: flex;
+}
+
+.text-content {
+    flex: 1;
+}
+
+.features {
+    margin-top: 20px;
+}
+
+.indent-text {
+    margin-left: 25px;
+}
+
+.image-wrapper {
+    margin-top: 25px;
+    margin-right: 50px;
+    text-align: center;
+}
+
+.francois-image-presentation {
+    width: 450px;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* На планшетах */
+@media (max-width: 992px) {
+    .francois-image-presentation {
+        width: 350px;
+    }
+    
+    .image-wrapper {
+        margin-right: 20px;
+    }
+}
+
+/* На телефонах */
+@media (max-width: 768px) {
+    .main-wrapper {
+        flex-direction: column;
+    }
+    
+    .francois-image-presentation {
+        width: 100%;
+        max-width: 300px;
+        margin: 20px auto;
+        display: block;
+    }
+    
+    .image-wrapper {
+        margin-right: 0;
+        margin-top: 20px;
+        width: 100%;
+    }
+    
+    h1 {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .francois-image-presentation {
+        max-width: 250px;
+    }
+    
+    h3 {
+        font-size: 1.2rem;
+    }
+    
+    .indent-text {
+        margin-left: 15px;
+    }
+}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main_content %}
+<link rel="stylesheet" href="{% static 'css/articleList.css' %}">
+<div class="articles-page">
+    <div class="articles-header">
+        <h4>
+            {% if tag %}
+                Статьи по теме: "{{ tag.name }}"
+                <a href="{% url 'articleList' %}" class="all-articles-link">← все статьи</a>
+            {% else %}
+                Энциклопедия
+            {% endif %}
+        </h4>
+    </div>
+    
+    <div class="articles-grid">
+        {% for article in articles %}
+        <a href="{% url 'articleDetail' article.slugarticle %}" class="article-card">
+            <h5 class="article-title">{{ article.title }}</h5>
+        </a>
+        {% empty %}
+        <div class="no-articles">
+            <p>Статей не найдено.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

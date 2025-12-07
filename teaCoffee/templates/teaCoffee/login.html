@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main_content %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+<div class="container h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="row justify-content-center align-items-center g-4">
+            <div class="col-md-10 col-lg-6 col-xl-5 order-2 order-lg-1">
+                <div class="card p-4 shadow-sm border-0">
+                    <p class="text-center h3 fw-bold mb-4 text-primary">Введите данные для входа</p>
+                    <form method="POST">
+                        {% csrf_token %}
+                        {{ loginform.non_field_errors }}
+                        <div class="mb-3">
+                            <label for="{{ loginform.username.id_for_label }}" class="form-label fw-semibold">Имя пользователя</label>
+                            {{ loginform.username }}
+                        </div>
+                        <div class="mb-4">
+                            <label for="{{ loginform.password.id_for_label }}" class="form-label fw-semibold">Пароль</label>
+                            {{ loginform.password }}
+                        </div>
+                        <div class="d-grid">                           
+                            <button type="submit" class="btn btn-primary btn-lg py-2 fw-semibold">
+                                Войти
+                            </button>
+                        </div>
+                        <div class="text-center mt-3 password-reset-link">
+                            <a href="{% url 'passwordReset' %}" class="text-decoration-none text-muted small">
+                                Забыли пароль?
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>         
+            <div class="col-md-10 col-lg-6 col-xl-7 d-flex align-items-center justify-content-center order-1 order-lg-2">
+                <div class="image-wrapper text-center">
+                    <img class="img-fluid" 
+                         style="max-height: 500px; width: auto;" 
+                         src="{% static 'image/ourFrancois/Francois-is-on-guard.png' %}" 
+                         alt="Франсуа охраняет вход">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

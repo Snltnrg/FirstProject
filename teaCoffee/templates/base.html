@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Мой магазин{% endblock %}</title>
+    {% load django_bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+    {% load static %}
+    <link rel="icon" href="{% static 'image/logo/favico.png' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/weather.css' %}">
+    <link rel="stylesheet" href="{% static 'css/news.css' %}">
+</head>
+<body>
+    {%csrf_token %}
+    {% block header %}
+    <header class="header">
+        <div class="header-container">
+            <h1 class="logo"><a href="/"><img src="{% static 'image/logo/logotip.jpg' %}" alt="Чай и Кофе"></a></h1>
+            <div class="weather-widget" id="weatherWidget">
+                <div class="weather-header">
+                    <input type="text" class="city-input">
+                    <div class="temp-main">🌡️<span class="temp-value">--</span>°C</div>
+                </div>
+                    <div class="weather-details">
+                        <div>🤨 Ощущается как: <span class="feelslike">--</span>°C</div>
+                        <div>💧 Влажность: <span class="humidity">--</span>%</div>
+                        <div>💨 Ветер: <span class="windspeed">--</span>м/с</div>
+                        <div>☁️ Облачность: <span class="cloudcover">--</span>%</div>
+                    </div>
+                <small>Обновлено: <span class="weather-time">--:--</span></small>
+                <div class="weather-controls">
+                    <button class="refresh-btn">🔄 Обновить</button>
+                </div>
+            </div>
+            <nav class="header-nav">
+                {% if user.is_staff or user.is_superuser %}
+                <a href="{% url 'staff_products' %}" class="staff-link" title="Панель персонала">⚙️</a>
+                {% endif %}
+                <a href="{% url 'about' %}" class="nav-link">О нас</a>
+                <a href="{% url 'catalog' %}" class="nav-link">Каталог</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'orderList' %}" class="nav-link">Заказы</a>
+                <a href="{% url 'personalCabinet' %}" class="nav-link">Профиль</a>
+                <a href="{% url 'personalCart' %}" class="nav-link cart"><span id="cart-badge" class="cart-badge">0</span>🛒Корзина</a>
+                <a href="{% url 'logout' %}" class="nav-link">Выйти</a>
+                <span class="greeting" id="greetingElement">Привет, {{ user.username }}!</span>
+                {% else %}
+                <a href="{% url 'login' %}" class="nav-link">Войти</a>
+                <a href="{% url 'register' %}" class="nav-link">Регистрация</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    {% endblock %}
+
+    <div class="main-container">
+        <div class="layout-grid">
+            {% block left_sidebar %}
+        <aside class="sidebar left-sidebar">
+            <a href="{% url 'catalog' %}">Каталог</a>
+            <a href="{% url 'articleList' %}">Энциклопедия</a>
+            
+            <div class="accordion-item">
+                <button class="accordion-toggle">Чай</button>
+                <div class="accordion-content">
+                    <a href="{% url 'catalog' %}?category=1&tags=Чёрный чай">Чёрный чай</a>
+                    <a href="{% url 'catalog' %}?category=1&tags=Зелёный Чай">Зелёный чай</a>
+                    <a href="{% url 'catalog' %}?category=1&tags=Молочный Улун">Молочный Улун</a>
+                    <a href="{% url 'catalog' %}?category=1&tags=Пуэр">Пуэр</a>
+                    <a href="{% url 'catalog' %}?category=1&tags=Белый чай">Белый чай</a>
+                    <a href="{% url 'catalog' %}?category=1&tags=Травяной чай">Травяной чай</a>
+                    <a href="{% url 'catalog' %}?category=1">Все чаи</a>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <button class="accordion-toggle">Кофе</button>
+                <div class="accordion-content">
+                    <a href="{% url 'catalog' %}?category=2&tags=Молотый кофе">Молотый кофе</a>
+                    <a href="{% url 'catalog' %}?category=2&tags=Арабика">Арабика</a>
+                    <a href="{% url 'catalog' %}?category=2&tags=Робуста">Робуста</a>
+                    <a href="{% url 'catalog' %}?category=2">Весь кофе</a>
+                </div>
+            </div>
+        </aside>
+            {% endblock %}
+            
+            <main class="main-content">
+                {% block main_content %}основной контент/каталог{% endblock %}
+            </main>
+            
+            {% block right_sidebar %}
+            <aside class="sidebar right-sidebar">
+                {% include "includes/news.html" %}
+            </aside>
+            {% endblock %}
+        </div>
+    </div>
+
+    {% block footer %}
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2025 Чай и Кофе</p>
+            <div class="footer-links">
+                <div class="footer-links-col">
+                    <a href="{% url 'home' %}">На главную</a>
+                    <a href="{% url 'about' %}">О нас</a>
+                    <a href="#">Галерея</a>
+                    <a href="#">Новости</a>
+                </div>
+                <div class="footer-links-col">
+                    <a href="{% url 'articleList' %}">Энциклопедия</a>
+                    <a href="#">Вопросы ответы</a>
+                    <a href="#">Контакты</a>
+                    <a href="#">Политика конфеденциальности</a>
+                </div>
+             </div>
+            <div class="footer-social">
+                <a href="https://vk.com/" class="social-link vk"></a>
+                <a href="https://t.me/TeaCoffeeHelperBot" class="social-link tg"></a>
+                <a href="https://www.instagram.com/" class="social-link insta"></a>
+                <a href="https://www.youtube.com/" class="social-link youtube"></a>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/leftSidebar.js' %}" defer></script>
+    <script src="{% static 'js/weather.js' %}" defer></script>
+   <script src="{% static 'js/news.js' %}" defer></script>
+</body>
+</html>

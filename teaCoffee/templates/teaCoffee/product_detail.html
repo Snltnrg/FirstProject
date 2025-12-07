@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ product.productname }}{% endblock %}
+{% block main_content %}
+<link rel="stylesheet" href="{% static 'css/detailProd.css' %}">
+<div class="container mt-4">
+{% load staff_filters %}
+
+<div class="mb-3">
+    <a href="{% url 'catalog' %}?{% url_replace request page=request.GET.from_page|default:1 from_page=None %}" class="btn btn-primary">← Назад к списку</a>
+</div>
+    <div class="messages">
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.productname }}">
+        </div>
+        <div class="col-md-6">
+            <h2 class="mb-2">{{ product.productname }}</h2>
+            <p class="text-muted h5 mb-3">производитель: {{ product.brand }} страна: {{product.countryid}}</p>
+            
+            {% if product.description %}
+            <div class="description-section">
+                <h4>Описание</h4>
+                <p class="text-justify text-break text-wrap">{{ product.description }}</p>
+            </div>
+            {% endif %}
+            
+            {% if product.tags.all %}
+            <div class="tags-section">
+                <h4>Теги</h4>
+                <div class="product-tags">
+                    {% for tag in product.tags.all %}
+                    <a href="{% url 'articleList' %}?tag={{ tag.slug }}" class="product-tag">
+                        {{ tag.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if product.structure %}
+            <div class="structure-section">
+                <h4>Состав</h4>
+                <p class="text-justify text-break text-wrap">{{ product.structure }}</p>
+            </div>
+            {% endif %}
+            
+            <div class="variants-section">
+                <h4 class="mb-3">Доступные варианты</h4>
+                {% if variants_data %}
+                    {% for item in variants_data %}
+                    {% with variant=item.variant %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h5 class="card-title">{{ variant.weight }} г</h5>
+                                    <p class="text-muted mb-1">Артикул: {{ variant.sku }}</p>
+                                    
+                                    <div class="price-info mt-2">
+                                        {% if item.has_discount %}
+                                        <div>
+                                            <span class="text-danger text-decoration-line-through me-2">
+                                                {{ variant.price }} ₽
+                                            </span>
+                                            <span class="text-success fw-bold fs-5">
+                                                {{ item.final_price }} ₽
+                                            </span>
+                                            <span class="badge bg-danger ms-2">-{{ variant.discount }}%</span>
+                                        </div>
+                                        {% else %}
+                                        <span class="fw-bold fs-5 text-primary">{{ variant.price }} ₽</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-end">
+                                    {% if variant.stockquantity > 0 %}
+                                    <div class="cart-controls" data-variant-id="{{ variant.id }}">
+                                        <button class="btn btn-success btn-lg add-to-cart-btn" data-variant-id="{{ variant.id }}" id="add-to-cart-start">В корзину</button>
+                                        <div class="quantity-controls">
+                                            <div class="d-flex align-items-center justify-content-end btn-group">
+                                                <button class="reduce-from-cart-btn" data-variant-id="{{ variant.id }}" id="reduce-from-cart-btn">−</button>
+                                                <span class="quantity-display mx-2 fw-bold fs-5 text-primary" id="already-in-cart-details">0</span>
+                                                <button class="add-to-cart-btn add-to-cart-more-btn" data-variant-id="{{ variant.id }}">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <small class="d-block text-muted mt-1">
+                                        В наличии: {{ variant.stockquantity }} шт.
+                                    </small>
+                                    {% else %}
+                                    <button class="btn btn-outline-secondary btn-lg" disabled>
+                                        Нет в наличии
+                                    </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endwith %}
+                    {% endfor %}
+                {% else %}
+                <div class="alert alert-warning">
+                    Нет доступных вариантов товара
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{% static 'js/productDetails.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,46 @@
+.staff-sidebar {
+    background: #2c3e50;
+    color: white;
+    min-height: 100vh;
+}
+
+.staff-main {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.staff-header {
+    background: white;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.nav-link {
+    color: #ecf0f1 !important;
+    border-radius: 5px;
+    margin: 1px 0;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.nav-link.active {
+    background: #e74c3c;
+    font-weight: bold;
+}
+
+.nav-adm {
+    color: white;
+}
+
+/* иные страницы */
+.prod-list-img{
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+}
+
+.detail-img{
+    max-height: 200px;
+    object-fit: cover;
+}

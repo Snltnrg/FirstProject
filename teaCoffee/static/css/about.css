@@ -1,0 +1,60 @@
+.hero-section {
+    background: linear-gradient(135deg, #612f0b 0%, #984810 100%);
+    color: white;
+    padding: 80px 0;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    opacity: 0.9;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #f3a46b;
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.features-section h4 {
+    color: #8B4513;
+    margin-bottom: 1rem;
+}
+
+.values-list {
+    list-style: none;
+    padding: 0;
+    font-size: 1.1rem;
+}
+
+.values-list li {
+    padding: 0.5rem 0;
+    font-size: 1.2rem;
+}
+
+
+.cta-section {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%) !important;
+}
+
+.btn-primary {
+    background-color: #8B4513;
+    border-color: #8B4513;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+}
+
+.btn-primary:hover {
+    background-color: #654321;
+    border-color: #654321;
+}

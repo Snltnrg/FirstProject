@@ -1,0 +1,175 @@
+{% extends 'staffPanel/staff_base.html' %}
+
+{% block title %}{% if object %}Редактирование варианта{% else %}Добавление варианта{% endif %}{% endblock %}
+{% block page_title %}{% if object %}Редактирование варианта{% else %}Добавление варианта{% endif %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-transparent">
+                <h5 class="mb-0">
+                    <i class="fas {% if object %}fa-edit{% else %}fa-plus{% endif %} me-2"></i>
+                    {% if object %}Редактирование варианта{% else %}Добавление нового варианта{% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">{{ form.weight.label }} *</label>
+                                {{ form.weight }}
+                                {% if form.weight.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.weight.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                <small class="form-text text-muted">От 1 до 10 000 грамм</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">{{ form.price.label }} *</label>
+                                {{ form.price }}
+                                {% if form.price.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.price.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                <small class="form-text text-muted">От 0.01 до 1 000 000 ₽</small>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">{{ form.stockquantity.label }} *</label>
+                                {{ form.stockquantity }}
+                                {% if form.stockquantity.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.stockquantity.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                <small class="form-text text-muted">От 0 до 100 000 единиц</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">{{ form.discount.label }}</label>
+                                {{ form.discount }}
+                                {% if form.discount.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.discount.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                <small class="form-text text-muted">От 0% до 100%</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.sku.label }} *</label>
+                        {{ form.sku }}
+                        {% if form.sku.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.sku.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <small class="form-text text-muted">Уникальный артикул. Только латинские буквы, цифры, дефисы и подчеркивания</small>
+                    </div>
+
+                    <!-- информация о родительском товаре -->
+                    <div class="card bg-light mb-3">
+                        <div class="card-body py-2">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <small class="text-muted">Товар:</small>
+                                    <div class="fw-bold">{{ product.productname }}</div>
+                                </div>
+                                <div class="col-md-3">
+                                    <small class="text-muted">Бренд:</small>
+                                    <div>{{ product.brand }}</div>
+                                </div>
+                                <div class="col-md-3">
+                                    <small class="text-muted">Категория:</small>
+                                    <div>{{ product.categoryid.categoryname }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% if object %}{% url 'staff_product_variants' object.productid.slugproduct %}{% else %}{% url 'staff_product_variants' product.slugproduct %}{% endif %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Отмена
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save me-1"></i>
+                            {% if object %}Обновить вариант{% else %}Создать вариант{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Информация об имеющихся вариантах -->
+        {% if not object and product.productvariant_set.exists %}
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-list me-2"></i>Существующие варианты</h6>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Вес</th>
+                                <th>Цена</th>
+                                <th>Скидка</th>
+                                <th>На складе</th>
+                                <th>Артикул</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for variant in product.productvariant_set.all %}
+                            <tr>
+                                <td>{{ variant.weight }} г</td>
+                                <td>{{ variant.price }} ₽</td>
+                                <td>{% if variant.discount > 0 %}{{ variant.discount }}%{% else %}-{% endif %}</td>
+                                <td>
+                                    {% if variant.stockquantity == 0 %}
+                                    <span class="badge bg-danger">Нет в наличии</span>
+                                    {% elif variant.stockquantity < 10 %}
+                                    <span class="badge bg-warning text-dark">{{ variant.stockquantity }}</span>
+                                    {% else %}
+                                    <span class="badge bg-success">{{ variant.stockquantity }}</span>
+                                    {% endif %}
+                                </td>
+                                <td><code>{{ variant.sku }}</code></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

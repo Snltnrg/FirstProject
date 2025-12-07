@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+<title>{% block title %}Оформление заказа{% endblock %}</title>
+{% block main_content %}
+<link rel="stylesheet" href="{% static 'css/prepareOrder.css' %}">
+<div class="container mt-4">
+    <h2>Оформление заказа</h2>
+    <a href="{% url 'personalCart' %}" class="btn btn-danger mb-2">← Назад в корзину</a>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">📦 Состав заказа:</h5>
+                </div>
+                <div class="card-body">
+                    {% for item in orderItems %}
+                    <div class="row align-items-center mb-3 pb-3 border-bottom">
+                        <div class="col-auto">
+                            <img src="{{ item.variant.productid.image.url }}" alt="{{ item.variant.productid.productname }}" class="img-thumbnail small-image-product">
+                        </div>
+                        <div class="col">
+                            <h6 class="mb-1">{{ item.variant.productid.productname }}</h6>
+                            <p class="mb-1 text-muted">Бренд: {{ item.variant.productid.brand }}</p>
+                            <p class="mb-1 text-muted">Фасовка: {{ item.variant.weight }}г</p>
+                            <p class="mb-0 text-muted">Количество: {{ item.quantity }} шт.</p>
+                        </div>
+                        <div class="col-auto text-end">
+                            <p class="mb-1">{{ item.price|floatformat:2 }} ₽ × {{ item.quantity }}</p>
+                            <h6 class="text-success mb-0">{{ item.subTotal|floatformat:2 }} ₽</h6>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    
+                    <div class="row mt-3">
+                        <div class="col">
+                            <h5 class="text-end">Итого: {{ totalAmount|floatformat:2 }} ₽</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <form method="post" action="{% url 'createOrder' %}" id="checkout-form">
+                {% csrf_token %}
+                <input type="hidden" name="variantsList" value="{{ variantsList|join:',' }}">
+                
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6 class="mb-0">🚚 Способ доставки</h6>
+                    </div>
+                    <div class="card-body">
+                        {% for method in shippingMethods %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="shipping_method" id="shipping_{{ method.id }}" value="{{ method.id }}" required>
+                            <label class="form-check-label" for="shipping_{{ method.id }}">{{ method.shippingmethod }}</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6 class="mb-0">💳 Способ оплаты</h6>
+                    </div>
+                    <div class="card-body">
+                        {% for method in paymentsMethods %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment_method" id="payment_{{ method.id }}" value="{{ method.id }}" required>
+                            <label class="form-check-label" for="payment_{{ method.id }}">{{ method.paymentmethod }}</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Адрес доставки в минимальном исполнении -->
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6 class="mb-0">🏠 Адрес доставки</h6>
+                    </div>
+                    <div class="card-body">
+                        <label for="delivery_address" class="form-label">Адрес доставки:</label>
+                        <textarea name="delivery_address" id="delivery_address" class="form-control" rows="3" placeholder="Введите полный адрес доставки:"
+                            required>{% if nuser.addressid %}{{ nuser.addressid }}{% endif %}
+                        </textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success w-100 btn-lg">Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="{% static 'js/prepareOrder.js' %}"></script>
+{% endblock %}

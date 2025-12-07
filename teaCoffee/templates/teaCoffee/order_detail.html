@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+<title>{% block title %}Детали заказа №{{ order.id }}{% endblock %}</title>
+{% block main_content %}
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+
+<div class="container mt-4">
+    <p class="breadcrumb-item"><a href="{% url 'orderList' %}">← Назад</a></p>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Заказ №{{ order.id }}</h2>
+            <p class="text-muted mb-0">от {{ order.orderdate|date:"d.m.Y H:i" }}</p>
+        </div>
+        <div class="text-end">
+            <span class="badge order-status-badge 
+                {% if order.orderstatus == 'CO' %}bg-success
+                {% elif order.orderstatus == 'CA' %}bg-danger
+                {% elif order.orderstatus == 'NE' %}bg-primary
+                {% elif order.orderstatus == 'CF' %}bg-info
+                {% elif order.orderstatus == 'PR' %}bg-warning
+                {% elif order.orderstatus == 'SH' %}bg-secondary
+                {% elif order.orderstatus == 'RY' %}bg-success
+                {% elif order.orderstatus == 'RE' %}bg-danger
+                {% elif order.orderstatus == 'PB' %}bg-warning
+                {% else %}bg-secondary{% endif %} fs-6">
+                {{ order.get_orderstatus_display }}
+            </span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">📦 Состав заказа ({{ itemsCount }} товар{{ itemsCount|pluralize:"а,ов" }})</h5>
+                </div>
+                <div class="card-body">
+                    {% for item in orderItems %}
+                    <div class="row align-items-center mb-3 pb-3 {% if not forloop.last %}border-bottom{% endif %}">
+                        <div class="col-auto">
+                            <img src="{{ item.productvariantid.productid.image.url }}" 
+                                class="img-thumbnail order-item-image">
+                        </div>
+                        <div class="col">
+                            <h6 class="mb-1">{{ item.productvariantid.productid.productname }}</h6>
+                            <p class="mb-1 text-muted small">
+                                Бренд: {{ item.productvariantid.productid.brand }}
+                            </p>
+                        </div>
+                        <div class="col-auto text-end">
+                            <div class="mb-1">
+                                <span class="fw-bold">{{ item.price|floatformat:2 }} ₽</span>
+                                <small class="text-muted"> × {{ item.quantity }}</small>
+                            </div>
+                            <h6 class="text-success mb-0">{{ item.total_price|floatformat:2 }} ₽</h6>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h6 class="mb-0">💰 Сводка заказа</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Товары ({{ itemsCount }}):</span>
+                        <span>{{ order.totalamount|floatformat:2 }} ₽</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Доставка:</span>
+                        <span>0.00 ₽</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <strong>Итого:</strong>
+                        <strong class="text-success">{{ order.totalamount|floatformat:2 }} ₽</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h6 class="mb-0">🚚 Информация о доставке</h6>
+                </div>
+                <div class="card-body">
+                    <p class="mb-1"><strong>Способ доставки:</strong></p>
+                    <p class="mb-3">{{ order.shippingmethodid.shippingmethod }}</p>
+                    
+                    <p class="mb-1"><strong>Адрес доставки:</strong></p>
+                    {% if order.textaddress %}
+                        <p class="mb-3 text-muted small">{{ order.textaddress }}</p>
+                    {% else %}
+                        <p class="mb-3 text-muted small">Адрес не указан</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">💳 Информация об оплате</h6>
+                </div>
+                <div class="card-body">
+                    <p class="mb-1"><strong>Способ оплаты:</strong></p>
+                    <p class="mb-3">{{ order.paymentmethodid.paymentmethod }}</p>
+                    
+                    <p class="mb-1"><strong>Статус оплаты:</strong></p>
+                    <p class="mb-0">
+                        {% if order.paymentstatus %}
+                        <span class="badge bg-success">✅ Оплачен</span>
+                        {% else %}
+                        <span class="badge bg-warning">⏳ Ожидает оплаты</span>
+                        <br>
+                        <a href="{% url 'productDetail' order.id %}" class="btn btn-success btn-sm mt-1">💳 Оплатить</a>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <a href="{% url 'orderList' %}" class="btn btn-outline-secondary w-100 mb-2">
+                    ← Назад к списку заказов
+                </a>
+                {% if order.orderstatus == 'NE' or order.orderstatus == 'CF' %}
+                <button class="btn btn-outline-danger w-100" disabled>
+                    ❌ Отменить заказ
+                </button>
+                <small class="text-muted d-block mt-1 text-center">
+                    (функция отмены в разработке)
+                </small>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

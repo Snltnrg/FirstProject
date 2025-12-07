@@ -1,0 +1,31 @@
+{% extends 'staffPanel/staff_base.html' %}
+
+{% block title %}Удаление {{ object_name }}{% endblock %}
+{% block page_title %}Удаление {{ object_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                <h4>Подтвердите удаление</h4>
+                <p class="text-muted">Вы уверены, что хотите удалить {{ object_name }}?</p>
+                <p class="text-danger"><strong>Это действие нельзя отменить!</strong></p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="{{ request.META.HTTP_REFERER|default:'{% url "staff_products" %}' }}" class="btn btn-secondary">
+                            <i class="fas fa-times me-1"></i>Отмена
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash me-1"></i>Удалить
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

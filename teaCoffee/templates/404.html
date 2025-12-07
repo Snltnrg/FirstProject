@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404</title>
+    {% load django_bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+    {% load static %}
+    <link rel="icon" href="{% static 'image/logo/favico.png' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+    <h2>Кажется вы потерялись</h2>
+    <div class="text-center py-5">
+        <p>Но Франсуа нашёл вас</p>
+        <img class="Francois-empty-cart" src="{% static 'image/ourFrancois/Francois-error-404.png' %}" alt="Франсуа">
+        <a href="{% url 'home' %}" class="btn btn-primary">Вернуться на главную</a>
+    </div>
+</body>
+</html>

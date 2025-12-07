@@ -1,0 +1,121 @@
+{% extends 'staffPanel/staff_base.html' %}
+
+{% block title %}Редактирование заказа #{{ object.id }} - Панель управления{% endblock %}
+{% block page_title %}Редактирование заказа #{{ object.id }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-transparent">
+                <h5 class="mb-0">
+                    <i class="fas fa-edit me-2"></i>Редактирование заказа #{{ object.id }}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Статус заказа *</label>
+                                <select name="orderstatus" class="form-select {% if form.orderstatus.errors %}is-invalid{% endif %}" required>
+                                    {% for value, label in status_choices %}
+                                    <option value="{{ value }}" {% if form.orderstatus.value == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                {% if form.orderstatus.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.orderstatus.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Способ оплаты *</label>
+                                <select name="paymentmethodid" class="form-select {% if form.paymentmethodid.errors %}is-invalid{% endif %}" required>
+                                    <option value="">Выберите способ оплаты</option>
+                                    {% for method in payment_methods %}
+                                    <option value="{{ method.id }}" {% if form.paymentmethodid.value == method.id %}selected{% endif %}>
+                                        {{ method.paymentmethod }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                {% if form.paymentmethodid.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.paymentmethodid.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Статус оплаты</label>
+                                <div class="form-check form-switch mt-2">
+                                    <input class="form-check-input {% if form.paymentstatus.errors %}is-invalid{% endif %}" type="checkbox" name="paymentstatus" 
+                                           {% if form.paymentstatus.value %}checked{% endif %}>
+                                    <label class="form-check-label">Заказ оплачен</label>
+                                </div>
+                                {% if form.paymentstatus.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.paymentstatus.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Способ доставки *</label>
+                                <select name="shippingmethodid" class="form-select {% if form.shippingmethodid.errors %}is-invalid{% endif %}" required>
+                                    <option value="">Выберите способ доставки</option>
+                                    {% for method in shipping_methods %}
+                                    <option value="{{ method.id }}" {% if form.shippingmethodid.value == method.id %}selected{% endif %}>
+                                        {{ method.shippingmethod }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                {% if form.shippingmethodid.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.shippingmethodid.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Адрес доставки (текстовый)</label>
+                        <textarea name="textaddress" class="form-control {% if form.textaddress.errors %}is-invalid{% endif %}" rows="3">{{ form.textaddress.value|default:'' }}</textarea>
+                        {% if form.textaddress.errors %}
+                        <div class="invalid-feedback">
+                            {% for error in form.textaddress.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'staff_order_detail' object.id %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Отмена
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save me-1"></i>Обновить заказ
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

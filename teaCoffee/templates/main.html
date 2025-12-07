@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main_content %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<div class="warning-box">
+    ⚠️ <strong>Внимание!</strong> Сайт не оказывает реальных услуг и является учебным проектом
+</div>
+
+<div class="main-wrapper">
+    <div class="text-content">
+        <h1>Добро пожаловать!</h1>
+        
+        <div class="features">
+            <h3>🗃️ База данных</h3>
+            <p class="indent-text">Интеграция с Microsoft SQL Server</p>
+            
+            <h3>🔐 Безопасность</h3>
+            <p class="indent-text">Система аутентификации Django</p>
+            
+            <h3>🚀 Production</h3>
+            <p class="indent-text">WSGI-сервер Waitress</p>
+        </div>
+    </div>
+    
+    <div class="image-wrapper">
+        <h3>😺 Встречайте Франсуа</h3>
+        <img src="{% static 'image/ourFrancois/ourFrancois.png' %}"
+            alt="Наш Франсуа" 
+            class="francois-image-presentation">
+    </div>
+</div>
+{% endblock %}

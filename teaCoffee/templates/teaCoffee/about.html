@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}О нас - Чай и Кофе{% endblock %}
+
+{% block main_content %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+<div class="about-page">
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="hero-title">Добро пожаловать в мир ароматов</h1>
+                    <p class="hero-subtitle">Мы создаем моменты наслаждения с 2025 года</p>
+                </div>
+                <div class="col-md-6">
+                    <img src="{% static 'image/ourFrancois/Francois-tells-a-story.png' %}" alt="Франсуа рассказывает" class="hero-image img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Наша история</h2>
+                    <p class="lead">
+                        Мы - команда энтузиастов, влюбленных в искусство чая и кофе. 
+                        Наша миссия - делиться с вами лучшими сортами со всего мира.
+                    </p>
+                    <p>
+                        Каждая чашка в нашем магазине - это результат тщательного отбора, 
+                        экспертных знаний и настоящей страсти к качеству. Мы путешествуем 
+                        по планете, чтобы найти для вас уникальные вкусы и ароматы.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Почему выбирают нас</h2>
+            <div class="row">
+                <div class="col-md-4 text-center mb-4">
+                    <div class="feature-icon">🌱</div>
+                    <h4>Натуральность</h4>
+                    <p>Только натуральные ингредиенты без искусственных добавок</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="feature-icon">🌍</div>
+                    <h4>Глобальный отбор</h4>
+                    <p>Прямые поставки из лучших регионов выращивания</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="feature-icon">⭐</div>
+                    <h4>Экспертиза</h4>
+                    <p>Профессиональные бариста и титестеры в нашей команде</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <img src="{% static 'image/ourFrancois//Franсois-checks-the-quality.png' %}" alt="Франсуа проверяет качество" class="values-image img-fluid rounded">
+                </div>
+                <div class="col-md-6">
+                    <h2 class="section-title">Наши ценности</h2>
+                    <ul class="values-list">
+                        <li>✅ Качество превыше всего</li>
+                        <li>✅ Честность в отношениях с клиентами</li>
+                        <li>✅ Постоянное развитие и обучение</li>
+                        <li>✅ Забота об окружающей среде</li>
+                        <li>✅ Сообщество ценителей хорошего вкуса</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section py-5 bg-dark text-white text-center">
+        <div class="container">
+            <h2 class="mb-4">Готовы открыть новые вкусы?</h2>
+            <p class="mb-4">Присоединяйтесь к нашему сообществу ценителей</p>
+            <a href="{% url 'catalog' %}" class="btn btn-primary btn-lg">
+                Перейти в каталог
+            </a>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'staffPanel/staff_base.html' %}
+
+{% block title %}Варианты {{ product.productname }} - Панель управления{% endblock %}
+{% block page_title %}Варианты товара: {{ product.productname }} {% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="mb-0">
+            <i class="fas fa-cubes me-2 text-primary"></i>Имеющиеся варианты:
+        </h4>
+        <p class="text-muted mb-0">{{ product.brand }} • {{ product.categoryid.categoryname }}</p>
+    </div>
+    <div>
+        <a href="{% url 'staff_product_detail' product.slugproduct %}" class="btn btn-outline-secondary me-2">
+            <i class="fas fa-arrow-left me-1"></i>Назад к товару
+        </a>
+        <a href="{% url 'staff_variant_add' product.id %}" class="btn btn-success">
+            <i class="fas fa-plus me-1"></i>Добавить вариант
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        {% if variants %}
+        <div class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Вес</th>
+                        <th>Цена</th>
+                        <th>Скидка</th>
+                        <th>Цена со скидкой</th>
+                        <th>На складе</th>
+                        <th>Артикул</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for variant in variants %}
+                    <tr>
+                        <td><strong>{{ variant.weight }} г</strong></td>
+                        <td><strong>{{ variant.price }} ₽</strong></td>
+                        <td>
+                            {% if variant.discount > 0 %}
+                            <span class="badge bg-warning text-dark">{{ variant.discount }}%</span>
+                            {% else %}<span class="text-muted">—</span>{% endif %}
+                        </td>
+                        <td>
+                            {% if variant.discount > 0 %}
+                            <strong class="text-success">{{ variant.get_discounted_price }} ₽</strong>
+                            {% else %}<span class="text-muted">—</span>{% endif %}
+                        </td>
+                        <td>
+                            <!-- отображение контроля количества -->
+                            {% if variant.stockquantity == 0 %}
+                            <span class="badge bg-danger">Нет в наличии</span>
+                            {% elif variant.stockquantity < 10 %}
+                            <span class="badge bg-warning text-dark">{{ variant.stockquantity }} шт</span>
+                            {% else %}
+                            <span class="badge bg-success">{{ variant.stockquantity }} шт</span>
+                            {% endif %}
+                        </td>
+                        <td><code>{{ variant.sku }}</code></td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'staff_variant_edit' variant.id %}" class="btn btn-outline-primary">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'staff_variant_delete' variant.id %}" class="btn btn-outline-danger">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-4">
+            <i class="fas fa-cube fa-2x text-muted mb-2"></i>
+            <h6 class="text-muted">Нет вариантов фасовки</h6>
+            <p class="text-muted mb-3">Добавьте первый вариант для этого товара</p>
+            <a href="{% url 'staff_variant_add' product.id %}" class="btn btn-primary">
+                <i class="fas fa-plus me-1"></i>Добавить вариант
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

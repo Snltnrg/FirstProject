@@ -1,0 +1,77 @@
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-2">
+                <label class="form-label small mb-1">Статус</label>
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">Все статусы</option>
+                    {% for value, label in status_choices %}
+                    <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small mb-1">Оплата</label>
+                <select name="payment_status" class="form-select form-select-sm">
+                    <option value="">Все</option>
+                    <option value="true" {% if request.GET.payment_status == 'true' %}selected{% endif %}>Оплачен</option>
+                    <option value="false" {% if request.GET.payment_status == 'false' %}selected{% endif %}>Не оплачен</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small mb-1">Способ оплаты</label>
+                <select name="payment_method" class="form-select form-select-sm">
+                    <option value="">Все</option>
+                    {% for method in payment_methods %}
+                    <option value="{{ method.id }}" {% if request.GET.payment_method == method.id|stringformat:"s" %}selected{% endif %}>
+                        {{ method.paymentmethod }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small mb-1">Доставка</label>
+                <select name="shipping_method" class="form-select form-select-sm">
+                    <option value="">Все</option>
+                    {% for method in shipping_methods %}
+                    <option value="{{ method.id }}" {% if request.GET.shipping_method == method.id|stringformat:"s" %}selected{% endif %}>
+                        {{ method.shippingmethod }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small mb-1">Дата с</label>
+                <input type="date" name="date_from" class="form-control form-control-sm" value="{{ request.GET.date_from }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small mb-1">Дата по</label>
+                <input type="date" name="date_to" class="form-control form-control-sm" value="{{ request.GET.date_to }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small mb-1">Поиск</label>
+                <input type="text" name="search" class="form-control form-control-sm" 
+                       placeholder="№ заказа, имя, телефон..." value="{{ request.GET.search }}">
+            </div>
+            <div class="col-md-3">
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" name="exclude_completed" id="exclude_completed" 
+                           {% if request.GET.exclude_completed %}checked{% endif %}>
+                    <label class="form-check-label small" for="exclude_completed">
+                        Все кроме выполненных
+                    </label>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <button type="submit" class="btn btn-primary btn-sm me-1">
+                    <i class="fas fa-search me-1"></i>Применить
+                </button>
+                <a href="{% url 'staff_orders' %}" class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-times me-1"></i>Сбросить
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

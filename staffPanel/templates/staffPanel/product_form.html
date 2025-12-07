@@ -1,0 +1,150 @@
+{% extends 'staffPanel/staff_base.html' %}
+
+{% block title %}{% if object %}Редактирование {{ object.productname }}{% else %}Добавление товара{% endif %}{% endblock %}
+{% block page_title %}{% if object %}Редактирование товара{% else %}Добавление товара{% endif %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header bg-transparent">
+                <h5 class="mb-0">
+                    <i class="fas {% if object %}fa-edit{% else %}fa-plus{% endif %} me-2"></i>
+                    {% if object %}Редактирование "{{ object.productname }}"{% else %}Новый товар{% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Название товара *</label>
+                                <input type="text" name="productname" class="form-control {% if form.productname.errors %}is-invalid{% endif %}" value="{{ form.productname.value|default:'' }}" required>
+                                {% if form.productname.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.productname.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Бренд *</label>
+                                <input type="text" name="brand" class="form-control {% if form.brand.errors %}is-invalid{% endif %}" value="{{ form.brand.value|default:'' }}" required>
+                                {% if form.brand.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.brand.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">URL slug *</label>
+                                <input type="text" name="slugproduct" class="form-control {% if form.slugproduct.errors %}is-invalid{% endif %}" value="{{ form.slugproduct.value|default:'' }}" required>
+                                {% if form.slugproduct.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.slugproduct.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                <small class="form-text text-muted">Только латинские буквы, цифры и дефисы</small>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Категория *</label>
+                                {{ form.categoryid }}
+                                {% if form.categoryid.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.categoryid.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Страна производитель *</label>
+                                {{ form.countryid }}
+                                {% if form.countryid.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.countryid.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Изображение</label>
+                                <input type="file" name="image" class="form-control {% if form.image.errors %}is-invalid{% endif %}" accept="image/*">
+                                {% if form.image.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.image.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Описание товара</label>
+                        <textarea name="description" class="form-control {% if form.description.errors %}is-invalid{% endif %}" rows="4">{{ form.description.value|default:'' }}</textarea>
+                        {% if form.description.errors %}
+                        <div class="invalid-feedback">
+                            {% for error in form.description.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Состав</label>
+                        <textarea name="structure" class="form-control {% if form.structure.errors %}is-invalid{% endif %}" rows="3">{{ form.structure.value|default:'' }}</textarea>
+                        {% if form.structure.errors %}
+                        <div class="invalid-feedback">
+                            {% for error in form.structure.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Теги</label>
+                        <input type="text" name="tags" class="form-control {% if form.tags.errors %}is-invalid{% endif %}" value="{% for tag in object.tags.all %}{{ tag.name }}, {% endfor %}">
+                        {% if form.tags.errors %}
+                        <div class="invalid-feedback">
+                            {% for error in form.tags.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <small class="form-text text-muted">Введите теги через запятую</small>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% if object %}{% url 'staff_product_detail' object.slugproduct %}{% else %}{% url 'staff_products' %}{% endif %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Отмена
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save me-1"></i>
+                            {% if object %}Обновить товар{% else %}Создать товар{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

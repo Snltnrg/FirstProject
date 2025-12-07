@@ -1,0 +1,131 @@
+{% extends 'staffPanel/staff_base.html' %}
+{% load staff_filters %}
+{% block title %}Статьи - Панель управления{% endblock %}
+{% block page_title %}Управление статьями{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">
+        <i class="fas fa-newspaper me-2 text-primary"></i>Все статьи
+    </h4>
+    <a href="{% url 'staff_article_add' %}" class="btn btn-primary btn-sm">
+        <i class="fas fa-plus me-1"></i>Добавить статью
+    </a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label small mb-1">Тег</label>
+                <select name="tag" class="form-select form-select-sm">
+                    <option value="">Все теги</option>
+                    {% for tag in tags %}
+                    <option value="{{ tag.slug }}" {% if request.GET.tag == tag.slug %}selected{% endif %}>
+                        {{ tag.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label small mb-1">Поиск</label>
+                <input type="text" name="search" class="form-control form-control-sm" placeholder="Название, содержание, URL..." value="{{ request.GET.search }}">
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary btn-sm me-1">
+                    <i class="fas fa-search me-1"></i>Применить
+                </button>
+                <a href="{% url 'staff_articles' %}" class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-times me-1"></i>Сбросить
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        {% if articles %}
+        <div class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th width="70">ID</th>
+                        <th>Заголовок
+                            <a href="?{% url_replace request sort='title' order='asc' %}" class="text-decoration-none">↑</a>
+                            <a href="?{% url_replace request sort='title' order='desc' %}" class="text-decoration-none">↓</a>
+                        </th>
+                        <th>URL</th>
+                        <th>Теги</th>
+                        <th width="140">Создана
+                            <a href="?{% url_replace request sort='created' order='asc' %}" class="text-decoration-none">↑</a>
+                            <a href="?{% url_replace request sort='created' order='desc' %}" class="text-decoration-none">↓</a>
+                        </th>
+                        <th width="140">Обновлена
+                            <a href="?{% url_replace request sort='updated' order='asc' %}" class="text-decoration-none">↑</a>
+                            <a href="?{% url_replace request sort='updated' order='desc' %}" class="text-decoration-none">↓</a>
+                        </th>
+                        <th width="120" class="text-center">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for article in articles %}
+                    <tr>
+                        <td class="fw-bold text-muted">#{{ article.id }}</td>
+                        <td>
+                            <div class="fw-bold small">{{ article.title|truncatewords:8 }}</div>
+                        </td>
+                        <td><code class="small">{{ article.slugarticle }}</code></td>
+                        <td>
+                            {% for tag in article.tags.all|slice:":3" %}
+                            <span class="badge bg-light text-dark border small">{{ tag.name }}</span>
+                            {% endfor %}
+                            {% if article.tags.count > 3 %}
+                            <span class="badge bg-secondary small">+{{ article.tags.count|add:"-3" }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="small text-muted">{{ article.created|date:"d.m.Y H:i" }}</td>
+                        <td class="small text-muted">
+                            {% if article.updated %}
+                            {{ article.updated|date:"d.m.Y H:i" }}
+                            {% else %}
+                            <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'articleDetail' article.slugarticle %}" target="_blank" class="btn btn-outline-info btn-sm" title="Просмотреть на сайте">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                                <a href="{% url 'staff_article_detail' article.slugarticle %}?{% url_replace request %}" class="btn btn-outline-primary btn-sm" title="Детали">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{% url 'staff_article_edit' article.slugarticle %}" class="btn btn-outline-warning btn-sm" title="Редактировать">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'staff_article_delete' article.slugarticle %}" class="btn btn-outline-danger btn-sm" title="Удалить">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if is_paginated %}
+        {% include 'staffPanel/includes/pagination.html' %}
+        {% endif %}
+
+        {% else %}
+            <div class="text-center py-4">
+                <i class="fas fa-newspaper fa-2x text-muted mb-2"></i>
+                <h6 class="text-muted">Статьи не найдены</h6>
+                <p class="text-muted small mb-3">Попробуйте изменить параметры поиска</p>
+                <a href="{% url 'staff_article_add' %}" class="btn btn-primary btn-sm"><i class="fas fa-plus me-1"></i>Добавить первую статью</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

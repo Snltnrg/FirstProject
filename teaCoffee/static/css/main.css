@@ -1,0 +1,391 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+
+body {
+    color: #333;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* навигационная понель хедера */
+.header {
+    background: linear-gradient(135deg, #03a585 0%, #027f6a 100%);
+    position: relative;
+}
+
+.header-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0.5rem 2rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.logo img {
+    width: 135px;
+    height: 135px;
+}
+
+.weather-widget {
+    color: white;
+    font-weight: 500;
+}
+
+.header-nav {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: center;
+}
+
+.nav-link:hover {
+    color: #ffeaa7;
+}
+
+.staff-link {
+    text-decoration: none;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    margin-left: 5px;
+}
+
+.staff-link:hover {
+    transform: rotate(90deg);
+    box-shadow: 0 0 7px #ffeaa7;
+}
+
+.cart-badge {
+    display: none;
+    position: relative;
+    top: -10px; 
+    right: -15px;
+    background-color: #2bf335;
+    color: white;
+    border-radius: 50%;
+    padding: 0.5px 3px;
+    font-size: 14px;
+}
+.greeting {
+    color: white;
+}
+
+/* настройка центрального контейнера */
+.sidebar {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: static;
+}
+
+.main-container {
+    max-width: 1800px; /* проверка прежде 1850 */
+    margin: auto;
+    width: 100%;
+    height: auto;
+}
+
+.layout-grid {
+    display: grid;
+    grid-template-columns: 180px minmax(400px, 1fr) 300px;
+    gap: 2rem;
+    margin: 2rem 0;
+    align-items: start;
+}
+
+/* левый сайдбар */
+.left-sidebar {
+    border-left: 4px solid #03a585;
+    display: flex;
+    flex-direction: column;
+}
+
+.left-sidebar a {
+    text-decoration: none;
+}
+
+.accordion-toggle {
+    display: block;
+    text-decoration: none;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-size: 1em;
+    font-family: inherit;
+    border-radius: 4px;
+    margin: 2px 0;
+}
+
+.accordion-toggle:hover {
+    background-color: #f0f0f0;
+}
+
+.accordion-toggle.active {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    font-weight: 600;
+}
+
+.accordion-toggle.active::after {
+    content: " ▾";
+}
+
+.accordion-toggle:not(.active)::after {
+    content: " ▸";
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    padding-left: 2px;
+    background-color: #fafafa;
+    border-left: 3px solid #e0e0e0;
+}
+
+.accordion-content.active {
+    max-height: 500px;
+}
+
+.accordion-content a {
+    display: block;
+    padding: 2px;
+    text-decoration: none;
+    color: #555;
+    font-size: 0.95em;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.accordion-content a:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.accordion-content a:last-child {
+    border-bottom: none;
+    font-weight: 600;
+    color: #1976d2;
+    background-color: #e8f4ff;
+    margin-top: 4px;
+    border-radius: 3px;
+}
+
+.accordion-content a:last-child:hover {
+    background-color: #d1e9ff;
+}
+
+/* правый сайдбар */
+.right-sidebar {
+    display: flex;
+    flex-direction: column;
+    border-right: 4px solid #027f6a;
+    align-items: center;
+}
+
+/* основной контент */
+.main-content {
+    background: white;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    min-height: 550px;
+}
+
+#cardProductImage {
+    height: auto;
+    object-fit: cover;
+}
+
+/* Работа с футером */
+.footer {
+    background: linear-gradient(135deg, #03a585 0%, #027f6a 100%);
+    color: white;
+    box-sizing: border-box;
+    padding: 20px 0;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: space-around;
+    width: 50%;
+}
+
+.footer-links-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-links-col a {
+    color: white;
+    text-decoration: none;
+    margin-bottom: 5px;
+    transition: text-decoration 0.3s ease;
+}
+
+.footer-links-col a:hover {
+    color: #ffeaa7;
+}
+
+.footer-social {
+    display: flex;
+    justify-content: space-around;
+    width: 20%;
+}
+
+.social-link {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: background-image 0.3s ease;
+}
+
+.social-link.vk {
+    background-image: url('../image/footerSocial/vk_black.png'); 
+}
+
+.social-link.vk:hover {
+    background-image: url('../image/footerSocial/vk.png');
+}
+
+.social-link.tg {
+    background-image: url('../image/footerSocial/tg_blac.png'); 
+}
+
+.social-link.tg:hover {
+    background-image: url('../image/footerSocial/tg.png');
+}
+
+.social-link.insta {
+    background-image: url('../image/footerSocial/inst_black.png');
+}
+
+.social-link.insta:hover {
+    background-image: url('../image/footerSocial/inst.png');
+}
+
+.social-link.youtube {
+    background-image: url('../image/footerSocial/ytb_black.png');
+}
+
+.social-link.youtube:hover {
+    background-image: url('../image/footerSocial/ytb.png');
+}
+
+/* работа с каталогом */
+
+.price-section {
+    padding-top: 10px;
+}
+
+/* адаптивность */
+
+@media (max-width: 1024px) {
+    .layout-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .sidebar {
+        order: 2;
+    }
+    
+    .main-content {
+        order: 1;
+    }
+    .Francoic-news {
+    max-width: 324px;
+    max-height: 268.45px;
+}
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+    
+    .header-nav {
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    .layout-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 20px;
+        padding: 0 15px;
+    }
+    
+    .footer-links {
+        width: 100%;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .footer-links-col {
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .footer-links-col a {
+        margin-bottom: 0;
+        text-align: center;
+        padding: 0 10px;
+    }
+    
+    .footer-social {
+        width: 100%;
+        max-width: 200px;
+        justify-content: space-between;
+    }
+}

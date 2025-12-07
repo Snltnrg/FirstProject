@@ -1,0 +1,195 @@
+{% extends 'staffPanel/staff_base.html' %}
+
+{% block title %}Заказ #{{ order.id }} - Панель управления{% endblock %}
+{% block page_title %}Заказ #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header bg-transparent">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Информация о заказе</h5>
+                    <div>
+                        <a href="{% url 'staff_order_edit' order.id %}" class="btn btn-warning btn-sm">
+                            <i class="fas fa-edit me-1"></i>Редактировать
+                        </a>
+                        {% if order.orderstatus == 'NE' and not order.paymentstatus %}
+                        <a href="{% url 'staff_order_delete' order.id %}" 
+                        class="btn btn-outline-danger btn-sm" title="Удалить">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-borderless table-sm">
+                            <tr><th width="40%">Статус:</th>
+                                <td>
+                                    <span class="badge {% if order.orderstatus == 'CO' %}bg-success
+                                                      {% elif order.orderstatus == 'CA' %}bg-danger
+                                                      {% elif order.orderstatus == 'NE' %}bg-secondary
+                                                      {% else %}bg-warning text-dark{% endif %}">
+                                        {{ order.get_orderstatus_display }}
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr><th>Общая сумма:</th><td><strong>{{ order.totalamount }} ₽</strong></td></tr>
+                            <tr><th>Дата заказа:</th><td>{{ order.orderdate|date:"d.m.Y H:i" }}</td></tr>
+                            <tr><th>Дата выполнения:</th>
+                                <td>
+                                    {% if order.completiondate %}
+                                        {{ order.completiondate|date:"d.m.Y H:i" }}
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-borderless table-sm">
+                            <tr><th width="40%">Способ оплаты:</th><td>{{ order.paymentmethodid.paymentmethod }}</td></tr>
+                            <tr><th>Статус оплаты:</th>
+                                <td>
+                                    {% if order.paymentstatus %}
+                                    <span class="badge bg-success">Оплачен</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">Не оплачен</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr><th>Способ доставки:</th><td>{{ order.shippingmethodid.shippingmethod }}</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-transparent">
+                <h5 class="mb-0"><i class="fas fa-boxes me-2"></i>Товары в заказе</h5>
+            </div>
+            <div class="card-body p-0">
+                {% if order_items %}
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Товар</th>
+                                <th class="text-center">Вес</th>
+                                <th class="text-center">Кол-во</th>
+                                <th class="text-center">Цена</th>
+                                <th class="text-center">Сумма</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order_items %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        {% if item.productvariantid.productid.image %}
+                                        <img src="{{ item.productvariantid.productid.image.url }}" 
+                                             alt="{{ item.productvariantid.productid.productname }}" 
+                                             class="rounded me-2" style="width: 40px; height: 40px; object-fit: cover;">
+                                        {% else %}
+                                        <div class="bg-light rounded d-flex align-items-center justify-content-center me-2" 
+                                             style="width: 40px; height: 40px;">
+                                            <i class="fas fa-image text-muted"></i>
+                                        </div>
+                                        {% endif %}
+                                        <div>
+                                            <div class="fw-bold small">{{ item.productvariantid.productid.productname }}</div>
+                                            <div class="text-muted small">{{ item.productvariantid.productid.brand }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center">{{ item.productvariantid.weight }} г</td>
+                                <td class="text-center">{{ item.quantity }} шт</td>
+                                <td class="text-center">{{ item.price }} ₽</td>
+                                <td class="text-center"><strong>{{ item.price|floatformat:2 }} ₽</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot class="table-light">
+                            <tr>
+                                <td colspan="4" class="text-end fw-bold">Итого:</td>
+                                <td class="text-center fw-bold">{{ order.totalamount }} ₽</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-box-open fa-2x text-muted mb-2"></i>
+                    <h6 class="text-muted">Нет товаров в заказе</h6>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-transparent">
+                <h6 class="mb-0"><i class="fas fa-user me-2"></i>Информация о клиенте</h6>
+            </div>
+            <div class="card-body">
+                {% with user=order.userid.userid %}
+                <table class="table table-borderless table-sm">
+                    <tr><th width="40%">Имя:</th>
+                        <td>
+                            {% if user.first_name or user.last_name %}
+                                {{ user.first_name }} {{ user.last_name }}
+                            {% else %}
+                                {{ user.username }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr><th>Email:</th><td>{{ user.email|default:"-" }}</td></tr>
+                    <tr><th>Телефон:</th><td>{{ order.userid.phone|default:"-" }}</td></tr>
+                    <tr><th>Дата регистрации:</th><td>{{ user.date_joined|date:"d.m.Y" }}</td></tr>
+                </table>
+                {% endwith %}
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-transparent">
+                <h6 class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Адрес доставки</h6>
+            </div>
+            <div class="card-body">
+                {% if order.textaddress %}
+                    <p class="mb-0">{{ order.textaddress|linebreaksbr }}</p>
+                {% elif order.addressid %}
+                    <table class="table table-borderless table-sm">
+                        <tr><th width="40%">Город:</th><td>{{ order.addressid.city|default:"-" }}</td></tr>
+                        <tr><th>Улица:</th><td>{{ order.addressid.street|default:"-" }}</td></tr>
+                        <tr><th>Дом:</th><td>{{ order.addressid.house|default:"-" }}</td></tr>
+                        <tr><th>Квартира:</th><td>{{ order.addressid.apartment|default:"-" }}</td></tr>
+                        <tr><th>Индекс:</th><td>{{ order.addressid.postalcode|default:"-" }}</td></tr>
+                    </table>
+                {% else %}
+                    <p class="text-muted mb-0">Адрес не указан</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-transparent">
+                <h6 class="mb-0"><i class="fas fa-rocket me-2"></i>Быстрые действия</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'staff_orders' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>К списку заказов
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

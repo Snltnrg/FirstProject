@@ -1,0 +1,78 @@
+{% extends 'staffPanel/staff_base.html' %}
+
+{% block title %}Статистика - Панель управления{% endblock %}
+{% block page_title %}Статистика магазина{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Общая статистика -->
+    <div class="col-md-3 mb-4">
+        <div class="card border-primary">
+            <div class="card-body text-center">
+                <i class="fas fa-box fa-2x text-primary mb-2"></i>
+                <h3>{{ total_products }}</h3>
+                <p class="text-muted mb-0">Всего товаров</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card border-success">
+            <div class="card-body text-center">
+                <i class="fas fa-cubes fa-2x text-success mb-2"></i>
+                <h3>{{ total_variants }}</h3>
+                <p class="text-muted mb-0">Вариантов товаров</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card border-warning">
+            <div class="card-body text-center">
+                <i class="fas fa-exclamation-triangle fa-2x text-warning mb-2"></i>
+                <h3>{{ low_stock }}</h3>
+                <p class="text-muted mb-0">Мало на складе</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card border-danger">
+            <div class="card-body text-center">
+                <i class="fas fa-times-circle fa-2x text-danger mb-2"></i>
+                <h3>{{ out_of_stock }}</h3>
+                <p class="text-muted mb-0">Нет в наличии</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Статистика по категориям -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-list me-2"></i>Статистика по категориям</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Категория</th>
+                        <th class="text-center">Товаров</th>
+                        <th class="text-center">Вариантов</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in categories_stats %}
+                    <tr>
+                        <td>{{ category.categoryname }}</td>
+                        <td class="text-center">{{ category.product_count }}</td>
+                        <td class="text-center">{{ category.variant_count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

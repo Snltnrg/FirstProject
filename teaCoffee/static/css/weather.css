@@ -1,0 +1,83 @@
+.weather-widget {
+    width: 340px;
+    border: 1px solid #016453;
+    border-radius: 12px;
+    padding: 5px;
+    background: linear-gradient(135deg, #03a585 0%, #027f6a 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.weather-header {
+    display: flex;
+    gap: 35px;
+}
+
+.weather-widget small {
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.city-input {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 6px;
+    color: white;
+    padding: 2px 8px;
+    font-size: 14px;
+    width: 130px;
+    margin-left: 20px;
+}
+
+.city-input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.temp-main {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    font-size: 13px;
+    align-items: center;
+}
+
+.weather-details div {
+    display: flex;
+    align-items: center;
+    white-space: pre;
+    min-height: 20px;
+}
+
+.weather-controls {
+    display: flex;
+    justify-content: center;
+}
+
+.weather-controls button {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.weather-controls button:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.weather-error {
+    text-align: center;
+    font-style: italic;
+    opacity: 0.8;
+    padding: 10px 0;
+}

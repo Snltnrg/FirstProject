@@ -1,0 +1,86 @@
+{% extends 'staffPanel/staff_base.html' %}
+{% load staff_filters %}
+{% block title %}{{ article.title }} - Панель управления{% endblock %}
+{% block page_title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-3">
+            <div class="card-header bg-transparent">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-newspaper me-2"></i>Информация о статье</h5>
+                    <div>
+                        <a href="{% url 'articleDetail' article.slugarticle %}" target="_blank" class="btn btn-info btn-sm me-1">
+                            <i class="fas fa-external-link-alt me-1"></i>На сайте
+                        </a>
+                        <a href="{% url 'staff_article_edit' article.slugarticle %}" class="btn btn-warning btn-sm me-1">
+                            <i class="fas fa-edit me-1"></i>Редактировать
+                        </a>
+                        <a href="{% url 'staff_article_delete' article.slugarticle %}" class="btn btn-danger btn-sm">
+                            <i class="fas fa-trash me-1"></i>Удалить
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <table class="table table-borderless table-sm">
+                    <tr><th width="20%">Заголовок:</th><td>{{ article.title }}</td></tr>
+                    <tr><th>URL:</th><td><code>{{ article.slugarticle }}</code></td></tr>
+                    <tr><th>Теги:</th><td>{% for tag in article.tags.all %}<span class="badge bg-light text-dark border">{{ tag.name }}</span>{% endfor %}</td></tr>
+                    <tr><th>Создана:</th><td>{{ article.created|date:"d.m.Y H:i" }}</td></tr>
+                    <tr><th>Обновлена:</th><td>{% if article.updated %}{{ article.updated|date:"d.m.Y H:i" }}{% else %}<span class="text-muted">—</span>{% endif %}</td></tr>
+                </table>
+                
+                <div class="mt-3">
+                    <h6><i class="fas fa-align-left me-2 text-muted"></i>Содержание:</h6>
+                    <div class="bg-light p-3 rounded">
+                        {{ article.content|linebreaks }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header bg-transparent">
+                <h6 class="mb-0"><i class="fas fa-shopping-bag me-2"></i>Связанные товары</h6>
+            </div>
+            <div class="card-body">
+                {% if related_products %}
+                    <div class="list-group list-group-flush">
+                        {% for product in related_products|slice:":5" %}
+                        <a href="{% url 'staff_product_detail' product.slugproduct %}" class="list-group-item list-group-item-action small py-2">
+                            <div class="d-flex align-items-center">
+                                <img src="{{ product.image.url }}" alt="{{ product.productname }}" class="rounded me-2" style="width: 30px; height: 30px; object-fit: cover;">
+                                <div>
+                                    <div class="fw-bold">{{ product.productname|truncatewords:3 }}</div>
+                                    <small class="text-muted">{{ product.brand }}</small>
+                                </div>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% if related_products.count > 5 %}
+                    <div class="text-center mt-2">
+                        <small class="text-muted">и еще {{ related_products.count|add:"-5" }} товаров</small>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <p class="text-muted text-center mb-0">Нет связанных товаров</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body text-center">
+                <a href="{% url 'staff_articles' %}?{% url_replace request %}" class="btn btn-outline-secondary w-100 mb-2">
+                    <i class="fas fa-arrow-left me-1"></i>К списку статей
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

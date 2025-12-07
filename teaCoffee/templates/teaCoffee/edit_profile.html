@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main_content %}
+<script>
+
+</script>
+<div class="container mt-4">
+    <h2>✏️ Редактирование профиля</h2>
+    <p>💡 Пожалуйста, сохраняйте изменения в каждой форме отдельно.</p>
+    
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Основная информация</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ user_form.as_p }}
+                        <button type="submit" name="userProfileSubmit" class="btn btn-primary">💾 Сохранить профиль</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Адрес доставки</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ address_form.as_p }}
+                        <button type="submit" name="addressSubmit" class="btn btn-success">🏠 Сохранить адрес</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{% static 'js/edit_profile.js' %}" defer></script>
+{% endblock %}

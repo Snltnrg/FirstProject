@@ -1,0 +1,82 @@
+{% extends 'staffPanel/staff_base.html' %}
+
+{% block title %}Топ товаров - Панель управления{% endblock %}
+{% block page_title %}Топ продаваемых товаров{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-2">
+                <label class="form-label">Период:</label>
+                <select name="period" class="form-select" onchange="this.form.submit()">
+                    <option value="all_time" {% if period == 'all_time' %}selected{% endif %}>Все время</option>
+                    <option value="week" {% if period == 'week' %}selected{% endif %}>Неделя</option>
+                    <option value="month" {% if period == 'month' %}selected{% endif %}>Месяц</option>
+                    <option value="arbitrary" {% if period == 'arbitrary' %}selected{% endif %}>Произвольный</option>
+                </select>
+            </div>
+            
+            <div class="col-md-2">
+                <label class="form-label">С указанной даты:</label>
+                <input type="date" name="start_date" class="form-control" value="{{ start_date }}" onchange="this.form.period.value='arbitrary'; this.form.submit()">
+            </div>
+            
+            <div class="col-md-2">
+                <label class="form-label">До указанной даты:</label>
+                <input type="date" name="end_date" class="form-control" value="{{ end_date }}" onchange="this.form.period.value='arbitrary'; this.form.submit()">
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        {% if top_products %}
+        <div class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Товар</th>
+                        <th class="text-center">Продано шт</th>
+                        <th class="text-center">Выручка</th>
+                        <th class="text-center">Посмотреть товар</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in top_products %}
+                    <tr>
+                        <td class="fw-bold text-muted">{{ forloop.counter }}</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div>
+                                    <div class="fw-bold">{{ product.productvariantid__productid__productname }}</div>
+                                    <div class="text-muted small">{{ product.productvariantid__productid__brand }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge bg-primary">{{ product.total_sold|default:0 }} шт</span>
+                        </td>
+                        <td class="text-center">
+                            <strong>{{ product.total_revenue|default:0 }} ₽</strong>
+                        </td>
+                        <td class="text-center">
+                            <a href="{% url 'staff_product_detail' product.productvariantid__productid__slugproduct %}" class="btn btn-outline-info btn-sm"><i class="fas fa-eye"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-4">
+            <i class="fas fa-chart-line fa-2x text-muted mb-2"></i>
+            <h6 class="text-muted">Нет данных о продажах</h6>
+            <p class="text-muted small">Нет выполненных заказов за выбранный период</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

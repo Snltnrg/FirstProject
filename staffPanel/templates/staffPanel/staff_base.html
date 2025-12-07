@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Панель управления{% endblock %}</title>
+    {% load django_bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+    {% load static %}
+    <link rel="icon" href="{% static 'image/logo/favico.png' %}">
+    <link rel="stylesheet" href="{% static 'css/staff/staff.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3 col-lg-2 staff-sidebar p-0">
+                <div class="p-3">
+                    <h4 class="text-center mb-4">
+                        <i class="fas fa-cogs me-2"></i>Панель управления
+                    </h4>
+                    
+                    <h6 class="text-uppercase mb-2 small nav-adm">
+                        <i class="fas fa-box me-2"> Товары</i>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'staff_products' %}active{% endif %}" 
+                               href="{% url 'staff_products' %}">
+                                <i class="fas fa-list me-2"></i>Все товары
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'staff_product_add' %}active{% endif %}" 
+                               href="{% url 'staff_product_add' %}">
+                                <i class="fas fa-plus me-2"></i>Добавить товар
+                            </a>
+                        </li>
+                    </ul>
+
+                    <h6 class="text-uppercase mb-2 mt-3 small nav-adm">
+                        <i class="fas fa-shopping-cart me-2"></i>Заказы
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'staff_orders' %}active{% endif %}" 
+                            href="{% url 'staff_orders' %}">
+                                <i class="fas fa-list me-2"></i>Все заказы
+                            </a>
+                        </li>
+                    </ul>
+                    <h6 class="text-uppercase mb-2 mt-3 small nav-adm">
+                    <i class="fas fa-newspaper me-2"> Статьи</i>
+                </h6>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'staff_articles' %}active{% endif %}" 
+                        href="{% url 'staff_articles' %}">
+                            <i class="fas fa-list me-2"></i>Все статьи
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'staff_article_add' %}active{% endif %}" 
+                        href="{% url 'staff_article_add' %}">
+                            <i class="fas fa-plus me-2"></i>Добавить статью
+                        </a>
+                    </li>
+                </ul>
+                    
+                    <h6 class="text-uppercase mb-2 mt-3 small nav-adm">
+                        <i class="fas fa-chart-bar me-2"> Аналитика</i>
+                    </h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'staff_statistics' %}active{% endif %}" 
+                               href="{% url 'staff_statistics' %}">
+                                <i class="fas fa-chart-pie me-2"></i>Статистика
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'staff_top_products' %}active{% endif %}" 
+                               href="{% url 'staff_top_products' %}">
+                                <i class="fas fa-trophy me-2"></i>Топ товаров
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <main class="col-md-9 col-lg-10 staff-main p-0">
+                <div class="staff-header p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="h4 mb-0 text-dark">
+                            <i class="fas fa-tachometer-alt me-2 text-primary"></i>
+                            {% block page_title %}Панель управления{% endblock %}
+                        </h2>
+                        <div class="d-flex align-items-center">
+                            <span class="me-3 text-muted">
+                                <i class="fas fa-user me-1"></i>{{ user.username }}
+                            </span>
+                            <a href="{% url 'home' %}" class="btn btn-outline-success btn-sm me-2">
+                                <i class="fas fa-external-link-alt me-1"></i>На сайт
+                            </a>
+                            <a href="{% url 'admin:index' %}" class="btn btn-outline-primary btn-sm me-2">
+                                <i class="fas fa-cog me-1"></i>Админка
+                            </a>
+                            <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm">
+                                <i class="fas fa-sign-out-alt me-1"></i>Выйти
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3">
+                    {% if messages %}
+                    <div class="messages mb-3">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-triangle{% endif %} me-2"></i>
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% block content %}
+                    {% endblock %}
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

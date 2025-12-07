@@ -1,0 +1,80 @@
+{% extends 'staffPanel/staff_base.html' %}
+{% load staff_filters %}
+{% block title %}{% if form.instance.pk %}Редактирование {{ form.instance.title }}{% else %}Добавление статьи{% endif %}{% endblock %}
+{% block page_title %}{% if form.instance.pk %}Редактирование статьи{% else %}Добавление статьи{% endif %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header bg-transparent">
+                <h5 class="mb-0">
+                    <i class="fas {% if form.instance.pk %}fa-edit{% else %}fa-plus{% endif %} me-2"></i>
+                    {% if form.instance.pk %}Редактирование "{{ form.instance.title }}"{% else %}Новая статья{% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                        {{ error }}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label for="{{ form.title.id_for_label }}" class="form-label">Заголовок *</label>
+                                {{ form.title }}
+                                {% if form.title.errors %}
+                                <div class="text-danger small">{{ form.title.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="{{ form.slugarticle.id_for_label }}" class="form-label">URL *</label>
+                                {{ form.slugarticle }}
+                                {% if form.slugarticle.errors %}
+                                <div class="text-danger small">{{ form.slugarticle.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.content.id_for_label }}" class="form-label">Содержание *</label>
+                        {{ form.content }}
+                        {% if form.content.errors %}
+                        <div class="text-danger small">{{ form.content.errors }}</div>
+                        {% endif %}
+                        <div class="form-text">Минимум 50 символов</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.tags_input.id_for_label }}" class="form-label">Теги</label>
+                        {{ form.tags_input }}
+                        {% if form.tags_input.errors %}
+                        <div class="text-danger small">{{ form.tags_input.errors }}</div>
+                        {% endif %}
+                        <div class="form-text">Введите теги через запятую</div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% if form.instance.pk %}{% url 'staff_article_detail' form.instance.slugarticle %}{% else %}{% url 'staff_articles' %}?{% url_replace request %}{% endif %}" class="btn btn-secondary">
+                            <i class="fas fa-times me-1"></i>Отмена
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>{% if form.instance.pk %}Сохранить изменения{% else %}Создать статью{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

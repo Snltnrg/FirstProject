@@ -1,0 +1,14 @@
+.small-image-product {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}
+
+.alert-warning {
+    border-left: 4px solid #ffc107;
+}
+
+.form-control:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
